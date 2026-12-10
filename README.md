@@ -1,5 +1,30 @@
 # Bakala Shop — Grocery Marketplace Platform
 
+<p>
+  <a href="https://bakala-shop.vercel.app/"><img alt="live bakala-shop.vercel.app" src="https://img.shields.io/badge/live-bakala--shop.vercel.app-23784A?style=for-the-badge"></a>
+  <a href="https://hamarigo.github.io/portfolio/#grocery"><img alt="portfolio case study" src="https://img.shields.io/badge/portfolio-case%20study-8A1538?style=for-the-badge"></a>
+  <img alt="TypeScript Fastify" src="https://img.shields.io/badge/TypeScript-Fastify-0B6A70?style=for-the-badge&logo=fastify&logoColor=white">
+  <img alt="PostgreSQL Drizzle" src="https://img.shields.io/badge/PostgreSQL-Drizzle-0B6A70?style=for-the-badge&logo=postgresql&logoColor=white">
+  <img alt="Redis Streams" src="https://img.shields.io/badge/Redis-Streams-0B6A70?style=for-the-badge&logo=redis&logoColor=white">
+  <img alt="Elasticsearch geo search" src="https://img.shields.io/badge/Elasticsearch-geo%20search-0B6A70?style=for-the-badge&logo=elasticsearch&logoColor=white">
+  <img alt="Stripe payments" src="https://img.shields.io/badge/Stripe-payments-0B6A70?style=for-the-badge&logo=stripe&logoColor=white">
+</p>
+
+| 13 modules | 80+ endpoints | Checkout saga with compensation | Outbox to Redis Streams | 44 Vitest tests |
+| :-: | :-: | :-: | :-: | :-: |
+
+```mermaid
+flowchart LR
+  C["React app<br/>customers, managers, riders, admins"] --> API["Fastify API<br/>13 modules, Zod, RBAC"]
+  API --> PG[("PostgreSQL<br/>Drizzle ORM")]
+  API -- "same transaction" --> OB["Outbox table"]
+  OB --> RS[["Redis Streams<br/>consumer groups"]]
+  RS --> ES[("Elasticsearch<br/>geo and full-text search")]
+  RS --> D["Rider dispatch<br/>live GPS over WebSocket"]
+  RS --> N["Notifications"]
+  API <-- "PaymentIntents, subscriptions, webhooks" --> ST[("Stripe")]
+```
+
 A multi-vendor grocery delivery platform. Local supermarkets subscribe and run their own storefront; customers browse nearby stores, place orders, store managers prepare them, and riders deliver with live GPS tracking.
 
 ## Recruiter Snapshot: AI, Retrieval, and Agentic Engineering
