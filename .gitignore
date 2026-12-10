@@ -4,3 +4,11 @@ dist/
 *.local
 frontend/dist/
 frontend/.env
+
+# Editor and OS files
+.idea/
+.vscode/
+.DS_Store
+
+# Local Vercel link
+.vercel/
